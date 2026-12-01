@@ -6,6 +6,7 @@ using TMPro;
 public class InfoPanelController : MonoBehaviour
 {
     public static InfoPanelController Instance;
+    public static bool IsPanelOpen = false;
 
     public GameObject infoPanel; 
     public TMP_Text descriptionText; 
@@ -27,6 +28,7 @@ public class InfoPanelController : MonoBehaviour
         currentPages = pagesData;
         currentPage = 0;
         infoPanel.SetActive(true);
+        IsPanelOpen = true;   // tandain panel lagi aktif
         UpdateText();
     }
 
@@ -60,8 +62,9 @@ public class InfoPanelController : MonoBehaviour
         buttonNext.SetActive(currentPage < currentPages.Length - 1);
     }
 
-        public void ClosePanel()
+    public void ClosePanel()
     {
         infoPanel.SetActive(false);
+        IsPanelOpen = false;   // tandain panel sudah tertutup
     }
 }

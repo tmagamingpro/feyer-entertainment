@@ -35,19 +35,25 @@ public class Transition : MonoBehaviour
         }
 
         isMoving = true;
-        LeanTween.moveX(gameObject, targetTransform.position.x, duration)
-            .setOnComplete(() =>
-            {
-                isMoving = false;
-                onComplete?.Invoke();
-            });
 
-        LeanTween.moveY(gameObject, targetTransform.position.y, duration)
-            .setOnComplete(() =>
-            {
-                isMoving = false;
-                onComplete?.Invoke();
-            });
+        RectTransform rectTransform = GetComponent<RectTransform>();
+        RectTransform targetRectTransform = targetTransform as RectTransform;
+
+        LTDescr tween;
+
+        if (rectTransform != null && targetRectTransform != null)
+        {
+            tween = LeanTween.move(rectTransform, targetRectTransform.anchoredPosition, duration);
         }
-        
+        else
+        {
+            tween = LeanTween.move(gameObject, targetTransform.position, duration);
+        }
+
+        tween.setOnComplete(() =>
+        {
+            isMoving = false;
+            onComplete?.Invoke();
+        });
+    }
 }
