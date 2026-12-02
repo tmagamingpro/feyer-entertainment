@@ -21,6 +21,18 @@ public class Transition : MonoBehaviour
         MoveThen(() => SceneManager.LoadSceneAsync(sceneBuildIndex));
     }
 
+    public void MoveThenLoadScene(string sceneName, GameObject worldContentToHide = null)
+    {
+        MoveThen(() =>
+        {
+            if (worldContentToHide != null)
+            {
+                worldContentToHide.SetActive(false);
+            }
+            SceneManager.LoadScene(sceneName);
+        });
+    }
+
     public void MoveThen(Action onComplete)
     {
         if (targetTransform == null)

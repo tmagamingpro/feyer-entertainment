@@ -5,13 +5,17 @@ public class SceneEntryTransition : MonoBehaviour
 {
     [SerializeField] Transform targetTransform;
     [SerializeField] float duration = 2f;
-
-    bool isMoving;
+    [SerializeField] bool autoStart = true;
 
     void Start()
     {
-        Move();
+        if (autoStart)
+        {
+            Move();
+        }
     }
+
+    bool isMoving;
 
     public void Move()
     {
@@ -41,6 +45,7 @@ public class SceneEntryTransition : MonoBehaviour
             tween = LeanTween.moveX(rectTransform, targetTransform.position.x, duration);
             tween = LeanTween.moveY(rectTransform, targetTransform.position.y, duration);
         }
+        
         else
         {
             tween = LeanTween.moveX(gameObject, targetTransform.position.x, duration);
