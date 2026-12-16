@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class AnimalClick : MonoBehaviour
 {
-    public string[] pages;
+    public GameObject[] pagePrefabs;
+    public AudioClip sounds;
 
     void OnMouseDown()
     {
         if (InfoPanelController.IsPanelOpen) return;
 
-        InfoPanelController.Instance.ShowPanel(pages);
+        InfoPanelController.Instance.ShowPanel(pagePrefabs, sounds);
         ProgressTracker.Instance.MarkAsClicked(gameObject.name);
     }
 }

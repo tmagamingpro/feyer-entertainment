@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems; 
 
 public class LevelSelectController : MonoBehaviour
 {
@@ -28,5 +29,11 @@ public class LevelSelectController : MonoBehaviour
     public void OnLevel3ButtonPressed()
     {
         SceneManager.LoadScene("Level3");
+    }
+
+    public void CloseLevelSelect()
+    {
+        EventSystem.current.SetSelectedGameObject(null);  
+        gameObject.SetActive(false);
     }
 }

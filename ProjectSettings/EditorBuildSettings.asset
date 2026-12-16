@@ -14,4 +14,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Quiz.unity
     guid: 5dd3f93f1159a804b95483042b743afe
+  - enabled: 1
+    path: Assets/Scenes/Play/Biome2.unity
+    guid: 83087c5883d789b43bd9bd3c8e8d2a4c
+  - enabled: 1
+    path: Assets/Scenes/Play/Biome3.unity
+    guid: 2e68b2ce7df40eb4cad321c11bb15d40
   m_configObjects: {}

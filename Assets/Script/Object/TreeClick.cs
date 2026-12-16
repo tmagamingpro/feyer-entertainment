@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class TreeClick : MonoBehaviour
 {
-    public string[] pages;
+    public GameObject[] pagePrefabs;
 
     void OnMouseDown()
     {
         if (InfoPanelController.IsPanelOpen) return;
 
-        InfoPanelController.Instance.ShowPanel(pages);
+        InfoPanelController.Instance.ShowPanel(pagePrefabs);
         ProgressTracker.Instance.MarkAsClicked(gameObject.name);
     }
 }
